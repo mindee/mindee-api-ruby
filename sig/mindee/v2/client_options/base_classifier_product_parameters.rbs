@@ -6,8 +6,6 @@ module Mindee
       class BaseClassifierProductParameters < BaseProductParameters
         def self.from_hash: (params: Hash[String | Symbol, untyped]) -> BaseClassifierProductParameters
 
-        def self.load_from_hash: (params: Hash[String | Symbol, untyped]) -> Hash[String | Symbol, untyped]
-
         attr_reader extraction_text_context: String?
 
         def initialize: (

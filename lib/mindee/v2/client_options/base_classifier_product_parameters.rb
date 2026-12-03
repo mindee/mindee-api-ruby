@@ -49,16 +49,6 @@ module Mindee
           )
         end
 
-        # Loads parameters from a Hash.
-        # @param [Hash] params Parameters to provide as a hash.
-        # @return [Hash]
-        def self.load_from_hash(params: {})
-          cleaned_params = super
-          cleaned_params[:extraction_text_context] =
-            params[:extraction_text_context] || params['extraction_text_context']
-          cleaned_params
-        end
-
         # Gets the request parameters for the endpoint.
         # @return [Hash{String => String, Array<String>}]
         def request_parameters
