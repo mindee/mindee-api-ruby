@@ -1,5 +1,9 @@
 # Mindee Ruby API Library Changelog
 
+## v5.8.0 - 2026-12-03
+### Changes
+* :sparkles: pass text context to chained model (#287)
+
 ## v5.7.0 - 2026-11-18
 ### Changes
 * :sparkles: simplify access to input sources
