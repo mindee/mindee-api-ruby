@@ -3,7 +3,7 @@
 
 ## Code Converting
 - When given code in another language for conversion, keep the original's overall naming for class, variable, and function names.
-  Only adjust as needed to conform to Ruby conventions, ex `myMethod` becomes `my_method`.
+  Only adjust as needed to conform to Ruby conventions, ex `myMethod` becomes `my_method`, `MyMethodAsync` (C#) becomes `my_method`.
 
 ## Code Linting
 - Run `prek run -a` to lint and format the code.

@@ -3,7 +3,7 @@ module Mindee
     module Product
       module Split
         module Params
-          class SplitParameters < ClientOptions::BaseProductParameters
+          class SplitParameters < ClientOptions::BaseClassifierProductParameters
             def self.slug: -> String
 
             def self.from_hash: (params: Hash[String | Symbol, untyped]) -> SplitParameters
@@ -12,7 +12,8 @@ module Mindee
                 String,
                 ?file_alias: String?,
                 ?webhook_ids: Array[String]?,
-                ?close_file: bool?
+                ?close_file: bool?,
+                ?extraction_text_context: String?
               ) -> void
           end
         end

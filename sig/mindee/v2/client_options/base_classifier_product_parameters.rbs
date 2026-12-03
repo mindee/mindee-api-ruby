@@ -1,0 +1,25 @@
+# lib/mindee/v2/client_options/base_classifier_product_parameters.rb
+
+module Mindee
+  module V2
+    module ClientOptions
+      class BaseClassifierProductParameters < BaseProductParameters
+        def self.from_hash: (params: Hash[String | Symbol, untyped]) -> BaseClassifierProductParameters
+
+        def self.load_from_hash: (params: Hash[String | Symbol, untyped]) -> Hash[String | Symbol, untyped]
+
+        attr_reader extraction_text_context: String?
+
+        def initialize: (
+            String,
+            ?file_alias: String?,
+            ?webhook_ids: Array[String]?,
+            ?close_file: bool?,
+            ?extraction_text_context: String?
+          ) -> void
+
+        def request_parameters: -> Hash[String, String | Array[String]]
+      end
+    end
+  end
+end
