@@ -12,6 +12,12 @@ module Mindee
 
           # @return [String] Postprocessing error message.
           attr_reader :message
+
+          # @param raw_response [Hash] Raw error hash.
+          def initialize(raw_response)
+            @code = raw_response['code']
+            @message = raw_response['message']
+          end
         end
       end
     end

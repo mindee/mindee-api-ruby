@@ -3,8 +3,16 @@ module Mindee
   module V2
     module Parsing
       module Postprocessing
+        type computed_field = SimpleComputedField | ListComputedField | ObjectComputedField
+
         class BaseComputedField
+          attr_reader field_type: String
           attr_reader error: PostprocessingError?
+
+          def self.build: (untyped) -> computed_field
+          def self.build_from_hash: (Hash[String | Symbol, untyped]) -> computed_field
+
+          def initialize: (String, Hash[String | Symbol, untyped]) -> void
         end
       end
     end

@@ -5,6 +5,11 @@ module Mindee
       module Postprocessing
         class SimpleComputedField < BaseComputedField
           attr_reader value: String | Float | bool | nil
+
+          def initialize: (Hash[String | Symbol, untyped]) -> void
+          def to_string: (?Integer) -> String
+          def to_item_string: (?Integer) -> String
+          def to_s: -> String
         end
       end
     end

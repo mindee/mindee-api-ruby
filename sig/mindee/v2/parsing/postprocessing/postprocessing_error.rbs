@@ -6,6 +6,8 @@ module Mindee
         class PostprocessingError
           attr_reader code: String
           attr_reader message: String
+
+          def initialize: (Hash[String | Symbol, untyped]) -> void
         end
       end
     end

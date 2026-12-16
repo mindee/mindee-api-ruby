@@ -8,6 +8,7 @@ module Mindee
           attr_reader fields: Parsing::Field::InferenceFields
           attr_reader raw_text: Parsing::RawText?
           attr_reader rag: Parsing::RAGMetadata?
+          attr_reader computed_fields: Parsing::Postprocessing::ComputedFields?
 
           def initialize: (Hash[String | Symbol, untyped]) -> void
           def to_s: -> String
