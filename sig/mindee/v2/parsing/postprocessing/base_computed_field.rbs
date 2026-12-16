@@ -1,0 +1,12 @@
+# lib/mindee/v2/parsing/postprocessing/base_computed_field.rb
+module Mindee
+  module V2
+    module Parsing
+      module Postprocessing
+        class BaseComputedField
+          attr_reader error: PostprocessingError?
+        end
+      end
+    end
+  end
+end

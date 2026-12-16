@@ -1,0 +1,14 @@
+# lib/mindee/v2/parsing/postprocessing/computed_field_type.rb
+module Mindee
+  module V2
+    module Parsing
+      module Postprocessing
+        module ComputedFieldType
+          SIMPLE: String
+          LIST: String
+          OBJECT: String
+        end
+      end
+    end
+  end
+end

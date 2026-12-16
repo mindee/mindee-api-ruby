@@ -1,0 +1,12 @@
+# lib/mindee/v2/parsing/postprocessing/list_computed_field.rb
+module Mindee
+  module V2
+    module Parsing
+      module Postprocessing
+        class ListComputedField < BaseComputedField
+          attr_reader items: Array[SimpleComputedField | ObjectComputedField | ListComputedField]
+        end
+      end
+    end
+  end
+end

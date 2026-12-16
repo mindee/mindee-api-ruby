@@ -1,0 +1,9 @@
+# frozen_string_literal: true
+
+require_relative 'postprocessing/base_computed_field'
+require_relative 'postprocessing/computed_field_type'
+require_relative 'postprocessing/computed_fields'
+require_relative 'postprocessing/list_computed_field'
+require_relative 'postprocessing/object_computed_field'
+require_relative 'postprocessing/postprocessing_error'
+require_relative 'postprocessing/simple_computed_field'

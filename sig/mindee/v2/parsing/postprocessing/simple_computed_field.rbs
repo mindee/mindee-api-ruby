@@ -1,0 +1,12 @@
+# lib/mindee/v2/parsing/postprocessing/simple_computed_field.rb
+module Mindee
+  module V2
+    module Parsing
+      module Postprocessing
+        class SimpleComputedField < BaseComputedField
+          attr_reader value: String | Float | bool | nil
+        end
+      end
+    end
+  end
+end

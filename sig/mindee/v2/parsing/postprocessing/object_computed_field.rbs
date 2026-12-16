@@ -1,0 +1,12 @@
+# lib/mindee/v2/parsing/postprocessing/object_computed_field.rb
+module Mindee
+  module V2
+    module Parsing
+      module Postprocessing
+        class ObjectComputedField < BaseComputedField
+          attr_reader fields: ComputedFields
+        end
+      end
+    end
+  end
+end
