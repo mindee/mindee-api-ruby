@@ -547,6 +547,59 @@ describe 'extraction response' do
     expect(inference.active_options.rag).to eq(true)
   end
 
+  it 'Computed fields deserialize successfully when all are filled.' do
+    response = load_response('postprocessing/response_all_filled.json')
+    inference = response.inference
+    expect(inference).not_to be_nil
+
+    computed_fields = inference.result.computed_fields
+    expect(computed_fields).to be_a(Mindee::V2::Parsing::Postprocessing::ComputedFields)
+    expect(computed_fields.size).to eq(5)
+    expect(computed_fields.get_simple_field('is_adult').value).to be(true)
+    expect(computed_fields.get_simple_field('complete_address').value)
+      .to eq('123 ANY STREET, TORONTO, ON, MOM OMO, Canada')
+    expect(computed_fields.get_simple_field('days_valid').value).to eq(-924.0)
+    expect(computed_fields.get_simple_field('days_valid').value).to be_a(Float)
+    expect(computed_fields.get_list_field('given_names_list').items.size).to eq(2)
+
+    holder = computed_fields.get_object_field('holder')
+    expect(holder).not_to be_nil
+    expect(holder.get_list_field('given_names').items.size).to eq(2)
+    expect(holder.get_list_field('given_names').simple_items.first.value).to eq('JANE')
+    expect(holder.get_simple_field('surnames').value).to eq('DOE')
+    expect(holder.get_simple_field('date_of_birth').value).to eq('1975-11-20')
+    expect(holder.get_simple_field('age').value).to eq(51.0)
+    expect(holder.get_simple_field('age').value).to be_a(Float)
+    expect(holder.get_object_field('details').get_simple_field('city').value).to eq('TORONTO')
+
+    rst_string = File.read(File.join(extraction_path, 'postprocessing', 'response_all_filled.rst'), encoding: 'UTF-8')
+    expect(response.to_s).to eq(rst_string)
+  end
+
+  it 'Computed field error details are exposed.' do
+    response = load_response('postprocessing/response_errors.json')
+    inference = response.inference
+    expect(inference).not_to be_nil
+
+    computed_fields = inference.result.computed_fields
+    expect(computed_fields).not_to be_nil
+    expect(computed_fields.size).to eq(5)
+
+    error_field = computed_fields.get_simple_field('complete_address')
+    expect(error_field.value).to be_nil
+    expect(error_field.error).to be_a(Mindee::V2::Parsing::Postprocessing::PostprocessingError)
+    expect(error_field.error.code).to eq('input_error')
+    expect(error_field.error.message).to include('no populated components')
+
+    holder_field = computed_fields.get_object_field('holder')
+    expect(holder_field).not_to be_nil
+    expect(holder_field.fields).not_to be_nil
+    expect(holder_field.fields).to be_empty
+    expect(holder_field.error).to be_a(Mindee::V2::Parsing::Postprocessing::PostprocessingError)
+    expect(holder_field.error.code).to eq('computation_failed')
+    expect(holder_field.error.message).to eq('Failed to compute object fields.')
+  end
+
   it 'Text context is present and true when enabled.' do
     response = load_response('text_context_enabled.json')
     inference = response.inference
