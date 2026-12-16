@@ -38,7 +38,7 @@ module Mindee
           # @param indent_level [Integer] Level of indentation for rst display.
           # @return [BaseField] Appropriate field instance.
           # @raise [MindeeError] If the field type isn't recognized.
-          def self.create_field(raw_prediction, indent_level = 0)
+          def self.build(raw_prediction, indent_level = 0)
             if raw_prediction.key?('items')
               require_relative 'list_field'
               return ListField.new(raw_prediction, indent_level)

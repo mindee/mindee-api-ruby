@@ -24,7 +24,7 @@ module Mindee
 
             @items = []
             server_response['items'].each do |item|
-              @items << BaseField.create_field(item, indent_level + 1)
+              @items << BaseField.build(item, indent_level + 1)
             end
           end
 

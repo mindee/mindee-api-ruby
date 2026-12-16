@@ -9,7 +9,7 @@ module Mindee
           attr_reader locations: Array[FieldLocation]
 
           def initialize: (Hash[String | Symbol, untyped], ?Integer) -> void
-          def self.create_field: (
+          def self.build: (
             Hash[String | Symbol, untyped],
             ?Integer
           ) -> (ListField | Field::ObjectField | Field::SimpleField)

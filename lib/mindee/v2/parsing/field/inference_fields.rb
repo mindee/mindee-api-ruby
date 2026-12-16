@@ -19,7 +19,7 @@ module Mindee
             @indent_level = indent_level
 
             server_response.each do |key, value|
-              self[key.to_s] = BaseField.create_field(value, 1)
+              self[key.to_s] = BaseField.build(value, 1)
             end
           end
 

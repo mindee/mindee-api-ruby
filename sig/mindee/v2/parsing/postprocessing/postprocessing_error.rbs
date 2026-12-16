@@ -1,0 +1,15 @@
+# lib/mindee/v2/parsing/postprocessing/postprocessing_error.rb
+module Mindee
+  module V2
+    module Parsing
+      module Postprocessing
+        class PostprocessingError
+          attr_reader code: String
+          attr_reader message: String
+
+          def initialize: (Hash[String | Symbol, untyped]) -> void
+        end
+      end
+    end
+  end
+end

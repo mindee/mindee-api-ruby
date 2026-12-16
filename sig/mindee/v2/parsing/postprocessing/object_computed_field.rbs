@@ -1,0 +1,20 @@
+# lib/mindee/v2/parsing/postprocessing/object_computed_field.rb
+module Mindee
+  module V2
+    module Parsing
+      module Postprocessing
+        class ObjectComputedField < BaseComputedField
+          attr_reader fields: ComputedFields
+
+          def initialize: (Hash[String | Symbol, untyped]) -> void
+          def get_simple_field: (String) -> SimpleComputedField
+          def get_list_field: (String) -> ListComputedField
+          def get_object_field: (String) -> ObjectComputedField
+          def to_string: (?Integer) -> String
+          def to_item_string: (?Integer) -> String
+          def to_s: -> String
+        end
+      end
+    end
+  end
+end
