@@ -338,7 +338,7 @@ describe 'extraction response' do
     expect { field_simple_list.object_items }.to raise_error(TypeError, %r{Invalid field type})
   end
 
-  it 'Simple / object / list variants are recognised.' do
+  it 'Object field variants are recognised.' do
     fields = load_standard_fields
 
     # low-level access
