@@ -588,16 +588,18 @@ describe 'extraction response' do
     error_field = computed_fields.get_simple_field('complete_address')
     expect(error_field.value).to be_nil
     expect(error_field.error).to be_a(Mindee::V2::Parsing::Postprocessing::PostprocessingError)
-    expect(error_field.error.code).to eq('input_error')
-    expect(error_field.error.message).to include('no populated components')
+    expect(error_field.error.code).to eq('POSTPROC-001')
+    expect(error_field.error.title).to eq('Postprocessing Input Error')
+    expect(error_field.error.detail).to include('no populated components')
 
     holder_field = computed_fields.get_object_field('holder')
     expect(holder_field).not_to be_nil
     expect(holder_field.fields).not_to be_nil
     expect(holder_field.fields).to be_empty
     expect(holder_field.error).to be_a(Mindee::V2::Parsing::Postprocessing::PostprocessingError)
-    expect(holder_field.error.code).to eq('computation_failed')
-    expect(holder_field.error.message).to eq('Failed to compute object fields.')
+    expect(holder_field.error.code).to eq('POSTPROC-002')
+    expect(holder_field.error.title).to eq('Postprocessing Execution Error')
+    expect(holder_field.error.detail).to include('compute object')
   end
 
   it 'Text context is present and true when enabled.' do
